@@ -13,6 +13,25 @@ The application does not use a database. Uploaded PDFs are written to local disk
 - Review generated questions and answers beside the source document.
 - Use Study Mode, reveal/collapse controls, and per-question copy actions.
 - Download the question set as CSV or use the browser print dialog to save it as PDF.
+## 🏗️ System Architecture & Data Flow Diagrams
+
+<p align="center">
+  <img width="32%" alt="Architecture Diagram 1" src="https://github.com/user-attachments/assets/b6773938-cca9-4063-8329-695497624941" />
+  <img width="32%" alt="Architecture Diagram 2" src="https://github.com/user-attachments/assets/678a3b38-b1ab-4422-bc2d-638fb9f9c457" />
+  <img width="32%" alt="Architecture Diagram 3" src="https://github.com/user-attachments/assets/2b9d64eb-d319-421f-b1f8-7b9c78736cda" />
+</p>
+
+## 📸 Application Screenshots
+
+<p align="center">
+  <img width="32%" alt="Screenshot 1" src="https://github.com/user-attachments/assets/2abcf827-b524-4ce8-ae7b-2ff4055b955f" />
+  <img width="32%" alt="Screenshot 2" src="https://github.com/user-attachments/assets/e819cad7-99dc-49cc-b245-771e1567b62b" />
+  <img width="32%" alt="Screenshot 3" src="https://github.com/user-attachments/assets/6a66685d-2ced-4a37-a6b0-29ddf853dd38" />
+  <img width="32%" alt="Screenshot 4" src="https://github.com/user-attachments/assets/d89d2e55-f543-4764-9e26-9db929313273" />
+  <img width="32%" alt="Screenshot 5" src="https://github.com/user-attachments/assets/7a2c0aba-c409-44b2-9e30-73ead3659239" />
+  <img width="32%" alt="Screenshot 6" src="https://github.com/user-attachments/assets/155c4b74-f46d-41bf-8c68-a62b7cbf2459" />
+  <img width="32%" alt="Screenshot 7" src="https://github.com/user-attachments/assets/593301f0-d778-413a-a3f5-dbbecf482fd6" />
+</p>
 
 ## Architecture at a glance
 
@@ -85,95 +104,6 @@ The application does not use a database. Uploaded PDFs are written to local disk
 | [`research/expriment.ipynb`](./research/expriment.ipynb) | Notebook prototype showing PDF loading, text concatenation, chunking, prompt-chain question generation, Google embeddings, and FAISS creation using `data/SDG.pdf`. It is an experiment, not part of the FastAPI request path. |
 | [`Generative_AI_Project.egg-info/`](./Generative_AI_Project.egg-info/) | Generated distribution metadata created by packaging/install commands. It is not the source of the runtime pipeline. |
 
-## Complete project diagram
-
-```mermaid
-flowchart LR
-    User([User])
-
-    subgraph Browser["Browser: templates/index.html"]
-        UI["Upload workspace<br/>PDF viewer, pipeline, Q&A cards"]
-        Export["CSV download<br/>Print / Save as PDF"]
-    end
-
-    subgraph API["FastAPI: app.py"]
-        Root["GET /<br/>Jinja2 renders page"]
-        Upload["POST /upload<br/>validate and count pages"]
-        Stream["POST /stream<br/>SSE response"]
-        Worker["asyncio.to_thread<br/>get_qa_pairs"]
-        Events["asyncio.Queue<br/>stage / result events"]
-    end
-
-    subgraph Files["Local project files"]
-        StoredPDF["static/uploads/<br/>generated-id.pdf"]
-        StaticRoute["GET /uploads/{id}<br/>PDF preview"]
-        Env[".env<br/>GROQ_API_KEY<br/>GOOGLE_API_KEY"]
-        Samples["data/ and static/docs/<br/>sample/reference PDFs"]
-        OldCSV["static/output/QA.csv<br/>legacy artifact"]
-    end
-
-    subgraph Pipeline["Processing: src/helper.py"]
-        Loader["PyPDFLoader<br/>extract page text"]
-        Splitter["TokenTextSplitter<br/>question + answer chunks"]
-        QuestionChain["LangChain refine chain"]
-        Prompts["src/prompt.py<br/>question/refine templates"]
-        Parser["src/question_parser.py<br/>parse and deduplicate"]
-        Embed["GoogleGenerativeAIEmbeddings<br/>gemini-embedding-001"]
-        Index["FAISS<br/>in-memory vector index"]
-        RAG["RetrievalQA<br/>retrieve context per question"]
-        QA["Question + answer pairs"]
-    end
-
-    GroqQ["Groq ChatGroq<br/>openai/gpt-oss-120b"]
-    GroqA["Groq ChatGroq<br/>openai/gpt-oss-120b"]
-
-    User --> UI
-    UI -->|"FormData: pdf_file"| Upload
-    Root --> UI
-    Upload -->|"validate with pypdf;<br/>save generated ID"| StoredPDF
-    Upload -->|"JSON: file_id, page_count,<br/>filename, pdf_url"| UI
-    StoredPDF --> StaticRoute
-    StaticRoute -->|"PDF bytes"| UI
-
-    UI -->|"FormData: file_id"| Stream
-    Stream --> Worker
-    Worker --> Loader
-    StoredPDF --> Loader
-    Loader --> Splitter
-    Splitter --> QuestionChain
-    Prompts --> QuestionChain
-    QuestionChain --> GroqQ
-    GroqQ -->|"Markdown question bank"| Parser
-    Parser -->|"parsed questions"| RAG
-
-    Splitter -->|"answer-context chunks"| Embed
-    Env -. "credentials" .-> GroqQ
-    Env -. "credentials" .-> GroqA
-    Env -. "credentials" .-> Embed
-    Embed --> Index
-    Index -->|"relevant context"| RAG
-    RAG --> GroqA
-    GroqA --> QA
-
-    Worker -. "stage callback" .-> Events
-    Events -->|"progress SSE events"| Stream
-    QA -->|"complete SSE event"| Stream
-    Stream -->|"progress + final qa_pairs"| UI
-    UI --> Export
-
-    Samples -. "manual upload only;<br/>not auto-processed" .-> UI
-    OldCSV -. "not written by current backend" .-> UI
-
-    subgraph Support["Project support"]
-        Tests["tests/test_question_parser.py"]
-        Notebook["research/expriment.ipynb"]
-        Data["data/SDG.pdf and data/stats.pdf"]
-        Deps["requirements.txt + setup.py"]
-    end
-    Tests -. "tests parser" .-> Parser
-    Notebook -. "prototype uses" .-> Data
-    Deps -. "install Python stack" .-> API
-```
 
 The notebook, sample/reference PDFs, tests, and packaging files support development but are not part of the production request path. The current backend creates its FAISS index in memory for each generation; it does not read the legacy `QA.csv` file.
 
