@@ -1,0 +1,164 @@
+Question,Answer
+"Feel free to reorder, trim, or expand them to match the length of the exam you are preparing for.","**AI Agents – Exam‑Ready Study Guide**  
+*(All material is drawn from the supplied notes; you can trim or expand each section to fit the length of your exam.)*  
+
+---
+
+## 1.  Core Concepts  
+
+### 1.1  Agent & Environment  
+| **Term** | **Definition** | **Example** |
+|----------|----------------|-------------|
+| **Agent** | A system that perceives its surroundings through **sensors** and acts on them through **actuators** to achieve a goal. | Self‑driving car – cameras & lidar (sensors); steering, brake, accelerator (actuators). |
+| **Environment** | The world in which the agent operates; it supplies the percepts the agent receives. | Roads, traffic signals, other vehicles, pedestrians for a self‑driving car. |
+| **Interaction Cycle** | `Environment → Sensors → Agent → Actuators → Environment` (continuous loop). | The car sees a red light → decides to brake → brakes → the light changes to green, etc. |
+
+### 1.2  Rationality  
+* **Definition** – Choosing the action that maximizes expected performance given the information available.  
+* **Key Characteristics of a Rational Agent**  
+  1. **Goal‑oriented** – works toward a specific objective (e.g., reach destination safely).  
+  2. **Uses available information** – exploits sensor data and prior knowledge.  
+  3. **Selects the best action** – the one expected to give the highest payoff.  
+  4. **Considers performance measure** – tries to maximize a defined metric (speed, safety, energy).  
+  5. **Handles environmental change** – adapts when traffic or weather shifts.  
+
+---
+
+## 2.  Intelligent‑Agent Characteristics  
+
+| **Characteristic** | **What it means** | **Illustrative example** |
+|--------------------|-------------------|--------------------------|
+| **Autonomy** | Operates without continuous human control. | A robot vacuum cleans a house on its own schedule. |
+| **Perception** | Gathers data via sensors. | Camera detects lane markings. |
+| **Action** | Executes decisions through actuators. | Steering wheel turns. |
+| **Rationality** | Picks the action with highest expected utility. | GPS selects fastest route. |
+| **Goal‑oriented** | Has a clear objective. | Reach a destination. |
+| **Learning** | Improves from experience. | Car refines braking distance after many trips. |
+| **Reactive** | Responds instantly to changes. | Slows down when a pedestrian steps onto the road. |
+| **Proactive** | Initiates actions to achieve goals. | Changes lane to avoid congestion before it occurs. |
+
+---
+
+## 3.  Types of Environments  
+
+| **Dimension** | **Options** | **Implication for the Agent** |
+|---------------|-------------|------------------------------|
+| **Observability** | Fully observable / Partially observable | Fully observable → all relevant info is available; partially → must infer hidden state. |
+| **Determinism** | Deterministic / Stochastic | Deterministic → same action → same result; stochastic → outcomes are probabilistic. |
+| **Dynamics** | Static / Dynamic | Dynamic environments change while the agent is deliberating (e.g., moving traffic). |
+| **Continuity** | Discrete / Continuous | Discrete → finite set of states/actions; continuous → infinite possibilities (e.g., steering angle). |
+| **Agents** | Single‑agent / Multi‑agent | Multi‑agent → need coordination or competition (e.g., multiple autonomous cars). |
+
+---
+
+## 4.  Types of Intelligent Agents  
+
+1. **Simple Reflex Agent** – Acts only on the current percept (condition → action).  
+   *Example*: Vacuum: “If square is dirty → clean; else → move.”  
+
+2. **Model‑Based Reflex Agent** – Keeps an internal model of the world to handle partially observable settings.  
+   *Example*: Robot remembers a previously seen obstacle and avoids it later.  
+
+3. **Goal‑Based Agent** – Chooses actions that move it toward a defined goal.  
+   *Example*: GPS navigation finds a route from start to destination.  
+
+4. **Utility‑Based Agent** – Evaluates actions by a utility function (satisfaction/score).  
+   *Example*: Navigation prefers a route that balances travel time, fuel cost, and traffic.  
+
+5. **Learning Agent** – Improves its performance over time via feedback.  
+   *Example*: Recommendation system refines suggestions based on user clicks.  
+
+*(When studying, draw a simple diagram for each type showing the flow of information.)*
+
+---
+
+## 5.  Structure of a Learning Agent  
+
+```
++-------------------+
+|  Problem Generator|<--- suggests new experiences
++-------------------+
+          |
+          v
++-------------------+      +-------------------+
+|   Learning Element|----->|   Critic          |
++-------------------+      +-------------------+
+          |                     |
+          v                     v
++-------------------+      +-------------------+
+| Performance Element|<---|  Environment      |
++-------------------+      +-------------------+
+          ^
+          |
+      Sensors
+```
+
+| **Component** | **Role** | **Illustrative Example** |
+|---------------|----------|--------------------------|
+| **Performance Element** | Selects actions based on current situation. | Car decides to brake. |
+| **Learning Element** | Updates the performance element using experience. | Learns optimal braking distance. |
+| **Critic** | Evaluates outcomes vs. expected performance; provides feedback. | Flags unsafe braking as a failure. |
+| **Problem Generator** | Proposes novel situations to explore better solutions. | Tries an alternative route to reduce travel time. |
+
+---
+
+## 6.  State‑of‑the‑Art (SOTA) AI Technologies  
+
+| **Area** | **Core Technique** | **Typical Application** |
+|----------|-------------------|--------------------------|
+| **Machine Learning** | Supervised/unsupervised learning from data | Spam detection |
+| **Deep Learning** | Multi‑layer neural networks | Image & speech recognition |
+| **Natural Language Processing (NLP)** | Language models, transformers | Chatbots, translation |
+| **Computer Vision** | Convolutional networks, object detection | Face recognition, medical imaging |
+| **Generative AI** | GANs, diffusion models, large language models | Text generation, code assistants |
+| **Domain‑Specific** | Tailored models + domain data | Healthcare diagnostics, autonomous driving, fraud detection, recommendation engines |
+
+*(For an exam, be ready to give one concrete example per technology.)*
+
+---
+
+## 7.  Benefits & Risks of AI  
+
+### 7.1  Benefits (5 points)  
+
+| # | Benefit | Example |
+|---|---------|---------|
+| 1 | **Reduces Human Effort** | Robots automate repetitive factory tasks. |
+| 2 | **Saves Time** | AI scans thousands of legal documents in minutes. |
+| 3 | **Improves Accuracy** | AI detects tumors in X‑ray images better than many radiologists. |
+| 4 | **Works Continuously** | Chatbots answer customer queries 24/7. |
+| 5 | **Supports Decision‑Making** | AI flags suspicious credit‑card transactions for banks. |
+
+### 7.2  Risks (5 points)  
+
+| # | Risk | Example |
+|---|------|---------|
+| 1 | **Job Displacement** | Automated assembly lines replace manual workers. |
+| 2 | **Privacy Problems** | Facial‑recognition cameras collect biometric data. |
+| 3 | **Bias** | Hiring AI unfairly rejects candidates from certain groups. |
+| 4 | **Security & Misuse** | Deep‑fake audio/video used for misinformation. |
+| 5 | **Wrong Decisions** | Poor‑quality medical data leads to misdiagnosis by AI. |
+
+*(When answering exam questions, always pair each benefit/risk with a concrete illustration.)*
+
+---
+
+## 8.  Quick Review Checklist  
+
+- **Define** agent, environment, rationality, and learning agent.  
+- **List** the five characteristics of intelligent agents.  
+- **Classify** environments along the five dimensions.  
+- **Differentiate** the five agent types; be able to sketch a diagram for each.  
+- **Explain** the four components of a learning agent and their interactions.  
+- **Name** the major SOTA AI fields and give one real‑world use case per field.  
+- **State** at least three benefits and three risks of AI, with examples.  
+
+---
+
+### How to Tailor the Length  
+
+- **Short Exam (≈1 page)** – Keep only sections 1, 2, 4, 5, 7 (bullet points).  
+- **Medium Exam (≈2 pages)** – Add sections 3, 6, and the full checklist.  
+- **Long Exam (≈3 pages)** – Include all sections, expand each bullet with a brief sentence, and add a small diagram for the learning agent and the five agent types.  
+
+Feel free to cut any subsection you already know well, or expand a point you expect to be heavily weighted in your test. Good luck!"
